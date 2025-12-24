@@ -1,8 +1,44 @@
-menu "BLE WiFi Provisioning"
-    config APP_BLE_PROV_ENABLED
-        bool "Enable BLE WiFi Provisioning"
+menu "Audio Configuration"
+    config APP_AUDIO_ENABLED
+        bool "Enable Audio Recording & Playback"
         default y
         help
-            Enable the BLE WiFi Provisioning and Control feature.
-endmenu
+            Enable the Audio I/O features.
 
+    menu "I2S Pin Configuration"
+        config MIC_I2S_BCK
+            int "Mic Bit Clock (BCK)"
+            default 42
+        
+        config MIC_I2S_WS
+            int "Mic Word Select (WS)"
+            default 41
+        
+        config MIC_I2S_SD
+            int "Mic Data In (SD)"
+            default 40
+
+        config SPK_I2S_BCK
+            int "Speaker Bit Clock (BCK)"
+            default 39
+
+        config SPK_I2S_LRCK
+            int "Speaker Word Select (WS/LRCK)"
+            default 38
+
+        config SPK_I2S_DATA
+            int "Speaker Data Out (DIN)"
+            default 37
+        
+        config AUDIO_MCLK_ENABLE
+            bool "Enable MCLK Output"
+            default n
+            help
+                Enable MCLK output for PCM5102 (not needed for MAX98357A).
+        
+        config AUDIO_I2S_MCLK
+            int "Master Clock (MCLK)"
+            depends on AUDIO_MCLK_ENABLE
+            default 0
+    endmenu
+endmenu

@@ -3,6 +3,9 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "nvs_flash.h"
+#include "ble_manager.h"
+#include "wifi_manager.h"
+#include "audio_manager.h"
 
 static const char *TAG = "APP_MAIN";
 
@@ -29,6 +32,11 @@ extern "C" void app_main(void)
     if (WifiManager::getInstance().init() != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize Wifi Manager");
         return;
+    }
+
+    // Initialize AudioManager
+    if (AudioManager::getInstance().init() != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize Audio Manager");
     }
     
     while (1) {

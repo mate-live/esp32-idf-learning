@@ -1,14 +1,28 @@
-# BLE WiFi Provisioning & Time Sync
+# ESP32-S3 Audio Recorder & Player (with BLE WiFi Provisioning)
 
-This project implements a BLE-based WiFi provisioning system for ESP32-S3 using ESP-IDF.
+This project implements an Audio Recording and Playback system on ESP32-S3, integrated with BLE WiFi Provisioning.
 
 ## Features
 
+- **Audio Recording**: Record audio from I2S Microphone (INMP441) to PSRAM (WAV format).
+- **Audio Playback**: Play WAV or MP3 files from PSRAM to I2S Speaker (MAX98357A / PCM5102).
+- **Loopback Test**: Real-time audio loopback for hardware testing.
+- **Web Interface**: Control recording, playback, volume, upload MP3s, and download recordings via Web API.
 - **BLE Provisioning**: Send WiFi SSID and Password via BLE GATT Service.
-- **Auto-Connect**: Stores credentials in NVS and auto-connects on boot.
-- **Time Sync**: Synchronizes system time via SNTP after WiFi connection.
-- **Web Dashboard**: View device status and logs via a local web server.
-- **BLE Control**: Reboot, Sync Time, and Toggle Web Server via BLE.
+
+## Hardware Pinout (Default)
+
+Pin configuration can be changed via `idf.py menuconfig` -> `Audio Configuration`.
+
+| Peripheral | Pin Function | Default GPIO | Note |
+| :--- | :--- | :--- | :--- |
+| **Microphone** | I2S_SD (Data In) | GPIO 40 | INMP441 SD |
+| (INMP441) | I2S_WS (L/R) | GPIO 41 | INMP441 WS |
+| | I2S_BCK (BCLK) | GPIO 42 | INMP441 SCK |
+| **Speaker** | I2S_DOUT (Data Out) | GPIO 37 | MAX98357 DIN |
+| (MAX98357A) | I2S_LRCK (WS) | GPIO 38 | MAX98357 LRC |
+| | I2S_BCK (BCLK) | GPIO 39 | MAX98357 BCLK |
+| | MCLK | N/A | Optional for PCM5102 |
 
 ## Usage
 
@@ -17,23 +31,26 @@ This project implements a BLE-based WiFi provisioning system for ESP32-S3 using 
    idf.py build flash monitor
    ```
 
-2. **Connect via BLE**:
-   - Use "nRF Connect" or "LightBlue" app.
-   - Scan for "ESP-Provis".
-   - Connect to the device.
+2. **Provision WiFi**:
+   - Use "nRF Connect" or "LightBlue" app to connect to "ESP-Provis".
+   - Write SSID and Password to respective characteristics.
 
-3. **Provision WiFi**:
-   - Service UUID: `00000001-1212-efde-1523-785feabcd123`
-   - Write SSID to Char UUID: `...0002...`
-   - Write Password to Char UUID: `...0003...`
-
-4. **Status & Control**:
-   - Read Status from Char UUID: `...0005...`
-   - Send Commands to Char UUID: `...0004...` (e.g., `sync_time`, `reboot`)
-   - Visit `http://<device-ip>/` for the Web Dashboard.
+3. **Web Control**:
+   - Visit `http://<device-ip>/` (IP is logged in serial monitor).
+   - **Record**:
+     - POST `/api/record` `{"action": "start"}` / `{"action": "stop"}`
+   - **Play**:
+     - POST `/api/play` `{"action": "wav"}` / `{"action": "mp3"}` / `{"action": "stop"}`
+   - **Loopback**:
+     - POST `/api/record` `{"action": "loopback_start"}` / `{"action": "loopback_stop"}`
+   - **Volume**:
+     - POST `/api/volume` `{"level": 5}` (0-10)
+   - **File Management**:
+     - Upload MP3: POST `/api/upload/mp3` (Binary Body)
+     - Download WAV: GET `/api/download/wav`
 
 ## Dependencies
 
-- ESP-IDF v5.x
-- NimBLE (Bluetooth Stack)
-- esp_wifi, esp_http_server, cJSON
+- `minimp3`: MP3 Decoding library.
+- `esp_driver_i2s`: I2S Driver.
+- `esp_http_server`: Web API.
