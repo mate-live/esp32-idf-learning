@@ -1,3 +1,4 @@
-idf_component_register(SRCS "hello_world_main.c"
-                       PRIV_REQUIRES spi_flash
-                       INCLUDE_DIRS "")
+cmake_minimum_required(VERSION 3.16)
+
+idf_component_register(SRCS "main.cpp"
+                    INCLUDE_DIRS ".")

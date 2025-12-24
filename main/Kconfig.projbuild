@@ -1,0 +1,8 @@
+menu "BLE WiFi Provisioning"
+    config APP_BLE_PROV_ENABLED
+        bool "Enable BLE WiFi Provisioning"
+        default y
+        help
+            Enable the BLE WiFi Provisioning and Control feature.
+endmenu
+

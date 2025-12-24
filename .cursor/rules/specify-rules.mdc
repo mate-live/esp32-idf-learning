@@ -4,6 +4,7 @@ Auto-generated from all feature plans. Last updated: 2025-12-25
 
 ## Active Technologies
 - NVS (Non-Volatile Storage) Key-Value pairs in Flash. **No external database**. (001-ble-wifi-provisioning)
+- NVS (Non-Volatile Storage) Key-Value pairs in Flash. **No external database**. (001-ble-wifi-provisioning)
 
 - C++ (ESP-IDF v5.x compatible C++17) (001-ble-wifi-provisioning)
 
@@ -23,6 +24,7 @@ tests/
 C++ (ESP-IDF v5.x compatible C++17): Follow standard conventions
 
 ## Recent Changes
+- 001-ble-wifi-provisioning: Added C++ (ESP-IDF v5.x compatible C++17)
 - 001-ble-wifi-provisioning: Added C++ (ESP-IDF v5.x compatible C++17)
 
 - 001-ble-wifi-provisioning: Added C++ (ESP-IDF v5.x compatible C++17)

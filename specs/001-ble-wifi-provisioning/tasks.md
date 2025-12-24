@@ -13,21 +13,21 @@ description: "Task list for BLE WiFi Provisioning feature"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Initialize ESP-IDF project structure in `main/` (CMakeLists, Kconfig)
-- [ ] T002 Configure project for C++17 and ESP32-S3 in `sdkconfig` defaults
-- [ ] T003 [P] Configure partition table for NVS and factory app
-- [ ] T004 [P] Create `main/main.cpp` with app_main entry point
+- [x] T001 Initialize ESP-IDF project structure in `main/` (CMakeLists, Kconfig)
+- [x] T002 Configure project for C++17 and ESP32-S3 in `sdkconfig` defaults
+- [x] T003 [P] Configure partition table for NVS and factory app
+- [x] T004 [P] Create `main/main.cpp` with app_main entry point
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T005 Initialize NVS Flash storage in `main/main.cpp`
-- [ ] T006 Initialize ESP-IDF Logging framework (ESP_LOGx tags)
-- [ ] T007 Create `WifiManager` class skeleton in `main/wifi_manager.h` and `main/wifi_manager.cpp`
-- [ ] T008 Create `BleManager` class skeleton in `main/ble_manager.h` and `main/ble_manager.cpp`
-- [ ] T009 Create `WebServer` class skeleton in `main/web_server.h` and `main/web_server.cpp`
-- [ ] T010 Implement `DeviceManager` singleton for shared state (WifiState, BleState) in `main/device_manager.h`
+- [x] T005 Initialize NVS Flash storage in `main/main.cpp`
+- [x] T006 Initialize ESP-IDF Logging framework (ESP_LOGx tags)
+- [x] T007 Create `WifiManager` class skeleton in `main/wifi_manager.h` and `main/wifi_manager.cpp`
+- [x] T008 Create `BleManager` class skeleton in `main/ble_manager.h` and `main/ble_manager.cpp`
+- [x] T009 Create `WebServer` class skeleton in `main/web_server.h` and `main/web_server.cpp`
+- [x] T010 Implement `DeviceManager` singleton for shared state (WifiState, BleState) in `main/device_manager.h`
 
 **Checkpoint**: Foundation ready - class structures defined, NVS/Log initialized.
 
@@ -41,11 +41,11 @@ description: "Task list for BLE WiFi Provisioning feature"
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] Initialize NimBLE stack (Host & Controller) in `BleManager::init()`
-- [ ] T012 [US1] Implement BLE GAP Advertising (Name: "ESP-Provis") in `BleManager::startAdvertising()`
-- [ ] T013 [US1] Define GATT Service and Characteristics (SSID, Pass, Control, Status) in `BleManager`
-- [ ] T014 [US1] Implement GATT Server callbacks for Read/Write events
-- [ ] T015 [US1] Integrate `BleManager` into `app_main` to start on boot
+- [x] T011 [US1] Initialize NimBLE stack (Host & Controller) in `BleManager::init()`
+- [x] T012 [US1] Implement BLE GAP Advertising (Name: "ESP-Provis") in `BleManager::startAdvertising()`
+- [x] T013 [US1] Define GATT Service and Characteristics (SSID, Pass, Control, Status) in `BleManager`
+- [x] T014 [US1] Implement GATT Server callbacks for Read/Write events
+- [x] T015 [US1] Integrate `BleManager` into `app_main` to start on boot
 
 **Checkpoint**: Device is discoverable and connectable via BLE.
 
@@ -59,12 +59,12 @@ description: "Task list for BLE WiFi Provisioning feature"
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Implement `WifiManager::connect(ssid, pass)` using `esp_wifi` APIs
-- [ ] T017 [US2] Implement NVS storage for credentials in `WifiManager::saveCredentials()`
-- [ ] T018 [US2] Wire BLE "SSID" and "Password" write callbacks to trigger `WifiManager::connect`
-- [ ] T019 [US2] Implement `WifiManager` event loop handlers (CONNECTED, DISCONNECTED, GOT_IP)
-- [ ] T020 [US2] Update `DeviceManager` state upon WiFi events (IP, State)
-- [ ] T021 [US2] Implement auto-connect on boot in `WifiManager::init()` reading from NVS
+- [x] T016 [US2] Implement `WifiManager::connect(ssid, pass)` using `esp_wifi` APIs
+- [x] T017 [US2] Implement NVS storage for credentials in `WifiManager::saveCredentials()`
+- [x] T018 [US2] Wire BLE "SSID" and "Password" write callbacks to trigger `WifiManager::connect`
+- [x] T019 [US2] Implement `WifiManager` event loop handlers (CONNECTED, DISCONNECTED, GOT_IP)
+- [x] T020 [US2] Update `DeviceManager` state upon WiFi events (IP, State)
+- [x] T021 [US2] Implement auto-connect on boot in `WifiManager::init()` reading from NVS
 
 **Checkpoint**: Device can connect to WiFi via BLE provisioning and auto-connects on reboot.
 
@@ -78,11 +78,11 @@ description: "Task list for BLE WiFi Provisioning feature"
 
 ### Implementation for User Story 3
 
-- [ ] T022 [US3] Initialize SNTP client in `WifiManager` (or separate `TimeManager`)
-- [ ] T023 [US3] Configure SNTP callback to log time upon sync
-- [ ] T024 [US3] Trigger SNTP init/sync in `WifiManager` "GOT_IP" event handler
-- [ ] T025 [US3] Implement "Time" field update in `DeviceManager` state
-- [ ] T026 [US3] Implement BLE Control Command "sync_time" handling
+- [x] T022 [US3] Initialize SNTP client in `WifiManager` (or separate `TimeManager`)
+- [x] T023 [US3] Configure SNTP callback to log time upon sync
+- [x] T024 [US3] Trigger SNTP init/sync in `WifiManager` "GOT_IP" event handler
+- [x] T025 [US3] Implement "Time" field update in `DeviceManager` state
+- [x] T026 [US3] Implement BLE Control Command "sync_time" handling
 
 **Checkpoint**: System time is accurate after WiFi connection.
 
@@ -94,11 +94,11 @@ description: "Task list for BLE WiFi Provisioning feature"
 
 ### Implementation for Web/Status
 
-- [ ] T027 Initialize `esp_http_server` in `WebServer::init()`
-- [ ] T028 Implement GET `/api/status` handler returning JSON from `DeviceManager`
-- [ ] T029 Implement GET `/` handler serving embedded HTML dashboard
-- [ ] T030 Wire BLE "Status" Characteristic to return JSON from `DeviceManager`
-- [ ] T031 Wire BLE Control Command "web_server_toggle" to Start/Stop `WebServer`
+- [x] T027 Initialize `esp_http_server` in `WebServer::init()`
+- [x] T028 Implement GET `/api/status` handler returning JSON from `DeviceManager`
+- [x] T029 Implement GET `/` handler serving embedded HTML dashboard
+- [x] T030 Wire BLE "Status" Characteristic to return JSON from `DeviceManager`
+- [x] T031 Wire BLE Control Command "web_server_toggle" to Start/Stop `WebServer`
 
 ---
 
@@ -106,10 +106,10 @@ description: "Task list for BLE WiFi Provisioning feature"
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T032 Refine BLE Security (Bonding/Pairing) settings
-- [ ] T033 Implement graceful shutdown/reboot command handling
-- [ ] T034 Add error handling for bad credentials / timeouts
-- [ ] T035 [P] Update `README.md` with usage instructions
+- [x] T032 Refine BLE Security (Bonding/Pairing) settings
+- [x] T033 Implement graceful shutdown/reboot command handling
+- [x] T034 Add error handling for bad credentials / timeouts
+- [x] T035 [P] Update `README.md` with usage instructions
 
 ## Dependencies & Execution Order
 
@@ -124,4 +124,3 @@ description: "Task list for BLE WiFi Provisioning feature"
 1. **MVP**: Complete Phases 1, 2, 3, 4 (BLE Provisioning -> WiFi Connect).
 2. **Enhanced**: Add Phase 5 (Time Sync).
 3. **Full**: Add Phase 6 (Web Dashboard).
-

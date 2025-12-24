@@ -1,2 +1,22 @@
-.vscode
-/build
+# ESP-IDF
+build/
+sdkconfig
+sdkconfig.old
+*.bin
+*.elf
+*.map
+*.hex
+*.lst
+*.o
+*.obj
+*.a
+*.cmake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+.vscode/
+.idea/
+.DS_Store
+dist/
+node_modules/
